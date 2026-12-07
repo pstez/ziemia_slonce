@@ -1,0 +1,444 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ziemia wokół Słońca</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Układ: po lewej scena z animacją, po prawej karta z krótkim tekstem. Jeden krok = jedna myśl. Spokojne kolory, stałe miejsca przycisków. */
+:root{
+  --bg:#f2f5fa; --panel:#ffffff; --fg:#1b2633; --muted:#4f5f76; --line:#d3dcea;
+  --accent:#2a64b0; --accent-ink:#ffffff; --soft:#e4eefb;
+  --okbg:#e0f3e8; --oktx:#14633c; --trybg:#fff1d4; --trytx:#7a4f00;
+  --stage:#0e1a2e;
+  --font:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161e; --panel:#19212c; --fg:#e7edf5; --muted:#a6b4c8; --line:#2c3848;
+  --accent:#7fb2f0; --accent-ink:#0b1623; --soft:#213046;
+  --okbg:#173326; --oktx:#8fe0b4; --trybg:#3a2e12; --trytx:#f2cd7e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161e; --panel:#19212c; --fg:#e7edf5; --muted:#a6b4c8; --line:#2c3848;
+  --accent:#7fb2f0; --accent-ink:#0b1623; --soft:#213046;
+  --okbg:#173326; --oktx:#8fe0b4; --trybg:#3a2e12; --trytx:#f2cd7e; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.6;
+  padding-block:20px 36px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.sub{margin:0 0 16px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+#dots{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);color:var(--accent);font:700 17px var(--font);cursor:pointer}
+.dot[aria-current="step"]{background:var(--accent);color:var(--accent-ink)}
+
+.navrow{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 18px}
+.navrow .where{color:var(--muted);font-size:16px;text-align:center}
+.btn{min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid var(--accent);background:var(--panel);color:var(--accent);font:700 18px var(--font);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.small{min-height:44px;font-size:16px;padding:6px 14px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.layout.single{grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{min-width:0}
+svg#stage{display:block;width:100%;height:auto;border-radius:18px}
+.stagebg{fill:var(--stage)}
+.t{fill:#eaf2ff;font-family:var(--font);font-size:18px}
+.t.sm{font-size:15px}.t.xs{font-size:11px}.t.b{font-weight:700;font-size:17px}
+.t.gold{fill:#f2b632;font-weight:700;font-size:20px}
+.hud{font-weight:700;font-size:17px}
+
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.controls label{font-size:16px;color:var(--muted)}
+.controls select{min-height:44px;font:inherit;font-size:16px;color:var(--fg);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:4px 8px}
+.slide{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
+.slide input{flex:1;min-width:0;height:32px;accent-color:var(--accent)}
+.jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.kicker{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h2{font-size:26px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:20px 0 8px}
+#body p{margin:0 0 12px;max-width:62ch}
+.fact{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:16px;margin:14px 0}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table.cmp{border-collapse:collapse;font-size:16px;width:100%;min-width:420px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{background:var(--soft)}
+.say{border-top:2px dashed var(--line);margin-top:16px;padding-top:14px}
+.say h3{margin:0 0 6px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.say p{margin:0 0 10px;font-size:20px;font-weight:700;line-height:1.5}
+
+details.qa{border:2px solid var(--line);border-radius:12px;padding:6px 14px;margin:8px 0}
+details.qa summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.qa[open]{background:var(--soft)}
+details.qa p{margin:0 0 10px}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin:6px 0;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--oktx)}
+.opt.no{background:var(--trybg);border-color:var(--trytx)}
+.fb{margin:6px 0 0;padding:8px 12px;border-radius:10px;font-size:16px}
+.fb:empty{display:none}
+.fb.good{background:var(--okbg);color:var(--oktx)}
+.fb.try{background:var(--trybg);color:var(--trytx)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<h1>Ziemia wokół Słońca</h1>
+<p class="sub">Ruch obiegowy Ziemi krok po kroku. Wszystko dzieje się dopiero po naciśnięciu przycisku.</p>
+<ol id="dots" aria-label="Kroki"></ol>
+<div class="navrow">
+  <button class="btn" id="prev" type="button">← Wstecz</button>
+  <span class="where" id="where"></span>
+  <button class="btn primary" id="next" type="button">Dalej →</button>
+</div>
+
+<div class="layout" id="layout">
+  <section class="stagewrap" id="stagewrap">
+    <svg id="stage" viewBox="0 0 640 400" role="img" aria-label="">
+      <defs>
+        <radialGradient id="sunG"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#f2b632"/></radialGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#f2b632" stop-opacity=".45"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></radialGradient>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffffff"/></marker>
+        <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2b632"/></marker>
+        <clipPath id="bigClip"><circle r="105"/></clipPath>
+      </defs>
+      <rect class="stagebg" width="640" height="400"/>
+      <g id="stars"></g>
+
+      <g id="gOrbit">
+        <ellipse cx="320" cy="200" rx="250" ry="118" fill="none" stroke="#7d8fb0" stroke-width="2" stroke-dasharray="6 7"/>
+        <path id="trail" fill="none" stroke="#6fd0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="startMark"><circle cx="570" cy="200" r="30" fill="none" stroke="#6fd0ff" stroke-width="2"/><text class="t sm" x="570" y="250" text-anchor="middle">start</text></g>
+        <g id="stations"></g>
+        <circle cx="320" cy="200" r="86" fill="url(#halo)"/>
+        <circle cx="320" cy="200" r="34" fill="url(#sunG)"/>
+        <text id="lblSun" class="t" x="320" y="262" text-anchor="middle">Słońce</text>
+        <text id="lblOrbit" class="t sm" x="112" y="104" text-anchor="middle">orbita</text>
+        <line id="dir" stroke="#ffffff" stroke-width="3" stroke-linecap="round" marker-end="url(#arr)"/>
+        <text id="lblEarth" class="t" text-anchor="middle">Ziemia</text>
+        <g id="earth">
+          <circle r="20" fill="#3d86d6"/>
+          <ellipse cx="-6" cy="-5" rx="7" ry="5" fill="#5fb36b"/>
+          <ellipse cx="8" cy="7" rx="5" ry="6" fill="#5fb36b"/>
+          <path id="nightO" d="M0 -20 A20 20 0 0 1 0 20 Z" fill="#050c1e" fill-opacity=".55"/>
+          <g transform="rotate(23.5)"><line x1="0" y1="-32" x2="0" y2="32" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></g>
+        </g>
+      </g>
+
+      <g id="gBig">
+        <g id="sunB">
+          <circle cx="70" cy="200" r="120" fill="url(#halo)"/>
+          <circle cx="70" cy="200" r="54" fill="url(#sunG)"/>
+          <text class="t" x="70" y="282" text-anchor="middle">Słońce</text>
+          <line x1="140" y1="150" x2="290" y2="150" stroke="#f2b632" stroke-width="3" marker-end="url(#arrG)"/>
+          <line x1="140" y1="200" x2="290" y2="200" stroke="#f2b632" stroke-width="3" marker-end="url(#arrG)"/>
+          <line x1="140" y1="250" x2="290" y2="250" stroke="#f2b632" stroke-width="3" marker-end="url(#arrG)"/>
+          <text class="t sm" x="215" y="134" text-anchor="middle">światło ze Słońca</text>
+        </g>
+        <g id="big">
+          <circle r="105" fill="#3d86d6"/>
+          <g transform="rotate(23.5)">
+            <g id="landG" clip-path="url(#bigClip)"></g>
+            <line x1="0" y1="-140" x2="0" y2="140" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path id="nightB" d="M0 -105 A105 105 0 0 1 0 105 Z" fill="#050c1e" fill-opacity=".5"/>
+          <g id="pinG"><circle r="8" fill="#ff6b6b" stroke="#ffffff" stroke-width="2.5"/><text class="t sm" x="12" y="-10">Ty</text></g>
+          <g id="tiltLbl">
+            <line x1="0" y1="-150" x2="0" y2="150" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 6"/>
+            <path d="M0 -158 A158 158 0 0 1 63 -144.9" fill="none" stroke="#f2b632" stroke-width="3"/>
+            <text class="t gold" x="48" y="-168">23,5°</text>
+            <text class="t sm" x="68" y="-122">biegun północny</text>
+            <text class="t sm" x="-68" y="140" text-anchor="end">biegun południowy</text>
+          </g>
+        </g>
+      </g>
+
+      <g id="gLeap">
+        <text class="t b" x="320" y="70" text-anchor="middle">Cztery lata po kolei</text>
+        <g id="leapBoxes"></g>
+        <text class="t" x="320" y="285" text-anchor="middle">Każdy rok ma dodatkowe 6 godzin.</text>
+        <text class="t" x="320" y="316" text-anchor="middle">4 × 6 godzin = 24 godziny = 1 dzień</text>
+        <text class="t b" x="320" y="350" text-anchor="middle" style="fill:#f2b632">Ten dzień to 29 lutego.</text>
+      </g>
+
+      <text id="hud1" class="t hud" x="20" y="30"></text>
+      <g id="bar"><rect x="20" y="40" width="200" height="10" rx="5" fill="#ffffff" fill-opacity=".18"/><rect id="barFg" x="20" y="40" width="0" height="10" rx="5" fill="#6fd0ff"/></g>
+      <text id="hud2" class="t hud" x="20" y="72"></text>
+    </svg>
+
+    <div class="controls" id="controls">
+      <button class="btn primary" id="play" type="button" aria-pressed="false">Uruchom animację</button>
+      <span><label for="spd">Szybkość</label> <select id="spd"><option value="1" selected>Wolno</option><option value="2">Normalnie</option></select></span>
+      <span class="slide" id="slideWrap"><label for="dayIn">Przesuń Ziemię</label><input id="dayIn" type="range" min="0" max="364" value="0"></span>
+    </div>
+    <div class="jumps" id="jumps" hidden>
+      <button class="btn small" type="button" data-d="90">Wiosna</button>
+      <button class="btn small" type="button" data-d="182">Lato</button>
+      <button class="btn small" type="button" data-d="276">Jesień</button>
+      <button class="btn small" type="button" data-d="0">Zima</button>
+    </div>
+  </section>
+
+  <section class="card" id="card">
+    <p class="kicker" id="kicker"></p>
+    <h2 id="h"></h2>
+    <div id="body" aria-live="polite"></div>
+    <div class="say" id="sayBox">
+      <h3>Powiedz w szkole</h3>
+      <p id="say"></p>
+      <button class="btn small" id="speak" type="button">Przeczytaj na głos</button>
+    </div>
+  </section>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const CX=320,CY=200,RX=250,RY=118,TILT=23.5,R=105,KK=.25,START=354,DAYR=9,SPINR=.45,TAU=Math.PI*2;
+const ML=[31,28,31,30,31,30,31,31,30,31,30,31];
+const MN=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const rad=d=>d*Math.PI/180;
+const pos=d=>{const t=TAU*d/365;return{x:CX+RX*Math.cos(t),y:CY-RY*Math.sin(t),t:t};};
+const dayIdx=d=>Math.floor(START+d)%365;
+const dateOf=d=>{let n=dayIdx(d),m=0;while(n>=ML[m]){n-=ML[m];m++;}return (n+1)+' '+MN[m];};
+const seasonOf=d=>{const n=dayIdx(d);return n>=79&&n<171?'wiosna':n>=171&&n<265?'lato':n>=265&&n<354?'jesień':'zima';};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- treść kroków ---------- */
+const QA=[
+ ['Co to jest ruch obiegowy Ziemi?','Ruch obiegowy to ruch Ziemi wokół Słońca.'],
+ ['Ile trwa jeden obieg Ziemi wokół Słońca?','Jeden rok, czyli 365 dni i około 6 godzin.'],
+ ['Czym różni się ruch obrotowy od obiegowego?','Ruch obrotowy to obrót Ziemi wokół własnej osi. Trwa 24 godziny i daje dzień i noc. Ruch obiegowy to obieg wokół Słońca. Trwa rok.'],
+ ['Dlaczego są pory roku?','Oś Ziemi jest pochylona o 23,5 stopnia, a Ziemia krąży wokół Słońca. Przez to Słońce oświetla Ziemię raz mocniej, a raz słabiej. Pory roku to wiosna, lato, jesień i zima.'],
+ ['Co to jest rok przestępny?','Rok przestępny ma 366 dni. Zdarza się co 4 lata. Luty ma wtedy 29 dni.']
+];
+const QUIZ=[
+ {q:'Ruch obiegowy Ziemi to ruch…',o:['wokół własnej osi','wokół Słońca','wokół Księżyca'],a:1,why:'Ziemia obiega Słońce.',hint:'Obieg to krążenie wokół Słońca.'},
+ {q:'Ile trwa jeden obieg Ziemi wokół Słońca?',o:['1 doba','1 miesiąc','1 rok'],a:2,why:'To 365 dni i około 6 godzin.',hint:'Ta długość ma nazwę „rok”.'},
+ {q:'Dlaczego są pory roku?',o:['Bo oś Ziemi jest pochylona','Bo Księżyc zasłania Słońce','Bo Słońce czasem gaśnie'],a:0,why:'Pochylona oś i obieg wokół Słońca dają pory roku.',hint:'Pomyśl o osi, która jest pochylona o 23,5 stopnia.'},
+ {q:'Ile dni ma rok przestępny?',o:['365','366','364'],a:1,why:'Dodajemy jeden dzień, 29 lutego.',hint:'Zwykły rok ma 365 dni, a przestępny ma o jeden więcej.'}
+];
+const STEPS=[
+ {t:'Ziemia krąży wokół Słońca',view:'orbit',play:1,slide:1,jumps:0,
+  alt:'Rysunek z góry: Słońce w środku, wokół niego przerywana linia orbity i Ziemia z pochyloną osią.',
+  body:()=>`<p>Słońce jest w środku. Ziemia jest daleko od Słońca i cały czas wokół niego wędruje.</p>
+   <p>Droga Ziemi wokół Słońca nazywa się <b>orbita</b>. Na rysunku to przerywana linia.</p>
+   <p>Strzałka pokazuje, w którą stronę leci Ziemia.</p>`,
+  say:'Ziemia porusza się wokół Słońca po orbicie.'},
+ {t:'Ruch obiegowy to jedno okrążenie',view:'orbit',play:1,slide:1,jumps:0,
+  alt:'Ziemia wędruje po orbicie, a niebieska linia pokazuje już przebytą drogę. Licznik liczy dni do 365.',
+  body:()=>`<p>Gdy Ziemia obejdzie Słońce raz dookoła, mija <b>jeden rok</b>. To się nazywa <b>ruch obiegowy Ziemi</b>.</p>
+   <p>Jeden obieg trwa <b>365 dni i około 6 godzin</b>.</p>
+   <p class="fact">Ciekawostka: Ziemia jest około 150 milionów kilometrów od Słońca. Leci z prędkością około 30 kilometrów na sekundę.</p>`,
+  say:'Ruch obiegowy to ruch Ziemi wokół Słońca. Trwa rok, czyli 365 dni i 6 godzin.'},
+ {t:'To nie jest ten sam ruch',view:'spin',play:1,slide:0,jumps:0,
+  alt:'Duża Ziemia obraca się wokół osi. Znacznik „Ty” raz jest po stronie dnia, raz po stronie nocy.',
+  body:()=>`<p>Ziemia robi jeszcze jeden ruch. Kręci się wokół własnej osi, jak bączek. To <b>ruch obrotowy</b>.</p>
+   <p>Jeden obrót trwa <b>24 godziny</b>, czyli 1 dobę. Dzięki temu jest dzień i noc.</p>
+   <div class="tablewrap"><table class="cmp"><tr><th></th><th>Ruch obrotowy</th><th>Ruch obiegowy</th></tr>
+   <tr><td>Co się kręci?</td><td>Ziemia wokół własnej osi</td><td>Ziemia wokół Słońca</td></tr>
+   <tr><td>Ile trwa?</td><td>1 doba (24 godziny)</td><td>1 rok (365 dni)</td></tr>
+   <tr><td>Co daje?</td><td>dzień i noc</td><td>pory roku</td></tr></table></div>`,
+  say:'Ruch obrotowy to obrót wokół własnej osi i trwa dobę. Ruch obiegowy to obieg wokół Słońca i trwa rok.'},
+ {t:'Oś Ziemi jest pochylona',view:'tilt',play:0,slide:0,jumps:0,
+  alt:'Duża Ziemia z osią pochyloną o 23,5 stopnia względem pionowej przerywanej linii.',
+  body:()=>`<p>Oś Ziemi to wyobrażona linia. Przechodzi przez biegun północny i biegun południowy.</p>
+   <p>Ta linia jest pochylona o <b>23,5 stopnia</b>.</p>
+   <p>Podczas całego obiegu oś jest skierowana w tę samą stronę.</p>`,
+  say:'Oś Ziemi jest pochylona o 23,5 stopnia.'},
+ {t:'Dlaczego są pory roku?',view:'orbit',play:1,slide:1,jumps:1,
+  alt:'Ziemia na orbicie z podpisanymi czterema miejscami: wiosna, lato, jesień i zima, każde z datą.',
+  body:()=>`<p>Oś jest pochylona, a Ziemia krąży wokół Słońca. Dlatego Słońce świeci na północną połowę Ziemi raz mocniej, a raz słabiej.</p>
+   <p>Latem północ jest pochylona w stronę Słońca. Zimą jest pochylona w drugą stronę. <b>Polska leży na północy.</b></p>
+   <p>Pory roku nie zależą od tego, czy Ziemia jest bliżej, czy dalej od Słońca.</p>
+   <p class="fact">Ciekawostka: na południu Ziemi jest odwrotnie. Gdy u nas jest lato, w Australii jest zima.</p>
+   <p>Naciśnij nazwę pory roku pod animacją albo przesuń suwak.</p>`,
+  say:'Pory roku powstają, bo oś Ziemi jest pochylona, a Ziemia krąży wokół Słońca. Są cztery: wiosna, lato, jesień i zima.'},
+ {t:'Rok przestępny',view:'leap',play:0,slide:0,jumps:0,
+  alt:'Cztery prostokąty: trzy lata po 365 dni i czwarty rok przestępny z 366 dniami.',
+  body:()=>`<p>Jeden obieg to 365 dni i jeszcze 6 godzin. Kalendarz ma tylko 365 dni, więc te 6 godzin się zbiera.</p>
+   <p>Po 4 latach jest ich 24, czyli jedna doba. Dodajemy ją do kalendarza raz na 4 lata.</p>
+   <p>Taki rok ma <b>366 dni</b>, a luty ma 29 dni. To <b>rok przestępny</b>.</p>`,
+  say:'Rok przestępny ma 366 dni. Zdarza się co 4 lata, a luty ma wtedy 29 dni.'},
+ {t:'Powtórka przed szkołą',view:'none',play:0,slide:0,jumps:0,alt:'',
+  body:()=>{
+    let h='<p>Najpierw odpowiedz na głos. Potem otwórz pytanie i sprawdź odpowiedź. Możesz to robić tyle razy, ile chcesz.</p>';
+    QA.forEach(x=>{h+=`<details class="qa"><summary>${x[0]}</summary><p>${x[1]}</p></details>`;});
+    h+='<h3>Mały quiz</h3><p>Wybierz odpowiedź. Jeśli nie wyjdzie, spróbuj jeszcze raz.</p>';
+    QUIZ.forEach((q,i)=>{h+=`<fieldset><legend>${i+1}. ${q.q}</legend>`+q.o.map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-i="${j}">${o}</button>`).join('')+`<div class="fb" id="fb${i}" aria-live="polite"></div></fieldset>`;});
+    return h;},
+  say:''}
+];
+const N=STEPS.length;
+
+/* ---------- elementy ---------- */
+const gOrbit=$('#gOrbit'),gBig=$('#gBig'),gLeap=$('#gLeap'),earth=$('#earth'),nightO=$('#nightO'),dir=$('#dir'),
+ lblEarth=$('#lblEarth'),lblSun=$('#lblSun'),lblOrbit=$('#lblOrbit'),trail=$('#trail'),startMark=$('#startMark'),
+ stations=$('#stations'),hud1=$('#hud1'),hud2=$('#hud2'),bar=$('#bar'),barFg=$('#barFg'),big=$('#big'),sunB=$('#sunB'),
+ nightB=$('#nightB'),pinG=$('#pinG'),tiltLbl=$('#tiltLbl'),landG=$('#landG'),stage=$('#stage'),
+ playBtn=$('#play'),dayIn=$('#dayIn'),spd=$('#spd'),controls=$('#controls'),slideWrap=$('#slideWrap'),jumps=$('#jumps');
+
+/* gwiazdy */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+for(let i=0;i<46;i++)el('circle',{cx:(rnd()*640).toFixed(0),cy:(rnd()*400).toFixed(0),r:(.7+rnd()*.9).toFixed(1),fill:'#ffffff','fill-opacity':(.25+rnd()*.35).toFixed(2)},$('#stars'));
+/* stacje pór roku */
+[['Wiosna',90],['Lato',182],['Jesień',276],['Zima',0]].forEach(function(s){
+  const p=pos(s[1]),top=p.y<CY-50,y1=top?p.y-56:p.y+48,y2=top?p.y-38:p.y+66;
+  el('circle',{cx:p.x,cy:p.y,r:30,fill:'none',stroke:'#ffffff','stroke-opacity':.35,'stroke-dasharray':'3 5'},stations);
+  const a=el('text',{x:p.x,y:y1,'text-anchor':'middle','class':'t b'},stations);a.textContent=s[0];
+  const b=el('text',{x:p.x,y:y2,'text-anchor':'middle','class':'t sm'},stations);b.textContent=dateOf(s[1]);
+});
+/* rok przestępny */
+[['Rok 1','365 dni',0],['Rok 2','365 dni',0],['Rok 3','365 dni',0],['Rok 4','366 dni',1]].forEach(function(r,i){
+  const x=28+i*150,g=$('#leapBoxes');
+  el('rect',{x:x,y:100,width:135,height:130,rx:12,fill:r[2]?'#f2b632':'#2f5f9e'},g);
+  const a=el('text',{x:x+67.5,y:134,'text-anchor':'middle','class':'t b',style:r[2]?'fill:#1b2633':''},g);a.textContent=r[0];
+  const b=el('text',{x:x+67.5,y:178,'text-anchor':'middle','class':'t b',style:'font-size:24px;'+(r[2]?'fill:#1b2633':'')},g);b.textContent=r[1];
+  if(r[2]){const c=el('text',{x:x+67.5,y:208,'text-anchor':'middle','class':'t sm',style:'fill:#1b2633'},g);c.textContent='rok przestępny';}
+});
+/* kontynenty na dużej Ziemi: [długość, szerokość, promień] */
+const PL=[[0,10,22],[.9,-20,18],[1.8,40,20],[2.7,0,16],[3.6,-35,22],[4.5,25,17],[5.3,55,15],[6,-5,14]];
+const landC=PL.map(()=>el('circle',{r:0,fill:'#5fb36b'},landG));
+
+/* ---------- stan ---------- */
+let step=0,day=30,spinA=0,playing=false,mult=1,last=0;
+
+function updatePlay(){playBtn.textContent=playing?'Zatrzymaj':'Uruchom animację';playBtn.setAttribute('aria-pressed',playing?'true':'false');}
+
+function render(){
+  const v=STEPS[step].view;
+  gOrbit.style.display=v==='orbit'?'':'none';
+  gBig.style.display=(v==='spin'||v==='tilt')?'':'none';
+  gLeap.style.display=v==='leap'?'':'none';
+  bar.style.display='none';hud1.textContent='';hud2.textContent='';
+  if(v==='orbit'){
+    const p=pos(day);
+    earth.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+')');
+    nightO.setAttribute('transform','rotate('+(Math.atan2(p.y-CY,p.x-CX)*180/Math.PI).toFixed(1)+')');
+    const intro=step===0,rev=step===1,sea=step===4;
+    let tx=-RX*Math.sin(p.t),ty=-RY*Math.cos(p.t);const l=Math.hypot(tx,ty);tx/=l;ty/=l;
+    dir.style.display=(intro||rev)?'':'none';
+    dir.setAttribute('x1',(p.x+tx*32).toFixed(1));dir.setAttribute('y1',(p.y+ty*32).toFixed(1));
+    dir.setAttribute('x2',(p.x+tx*66).toFixed(1));dir.setAttribute('y2',(p.y+ty*66).toFixed(1));
+    lblEarth.style.display=intro?'':'none';
+    lblEarth.setAttribute('x',Math.min(590,Math.max(50,p.x)).toFixed(1));lblEarth.setAttribute('y',Math.max(22,p.y-32).toFixed(1));
+    lblSun.style.display=(intro||rev||sea)?'':'none';
+    lblOrbit.style.display=intro?'':'none';
+    stations.style.display=sea?'':'none';
+    startMark.style.display=rev?'':'none';
+    trail.style.display=rev?'':'none';
+    if(rev){
+      let d='';const n=Math.floor(day/3);
+      for(let i=0;i<=n;i++){const q=pos(i*3);d+=(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);}
+      trail.setAttribute('d',d+'L'+p.x.toFixed(1)+' '+p.y.toFixed(1));
+      bar.style.display='';barFg.setAttribute('width',(200*Math.min(1,day/365)).toFixed(1));
+      hud1.textContent='Minęło dni: '+Math.floor(day)+' z 365';
+      if(day>=360)hud2.textContent='Pełny obieg. To jest 1 rok.';
+    }
+    if(sea){hud1.textContent='Północ Ziemi: '+seasonOf(day);hud2.textContent=dateOf(day);}
+    dayIn.value=Math.floor(day);
+  }
+  if(v==='spin'||v==='tilt'){
+    const sp=v==='spin';
+    big.setAttribute('transform','translate('+(sp?410:320)+' 200)');
+    sunB.style.display=sp?'':'none';nightB.style.display=sp?'':'none';pinG.style.display=sp?'':'none';
+    tiltLbl.style.display=sp?'none':'';
+    const s0=sp?spinA:1.2;
+    PL.forEach(function(pl,i){
+      const ph=pl[0]-s0,la=rad(pl[1]),s=Math.sin(ph),c=landC[i];
+      if(s<=.05){c.setAttribute('r',0);return;}
+      c.setAttribute('cx',(R*Math.cos(ph)*Math.cos(la)).toFixed(1));
+      c.setAttribute('cy',(-R*Math.sin(la)+KK*R*Math.cos(la)*s).toFixed(1));
+      c.setAttribute('r',(pl[2]*(.5+.5*s)).toFixed(1));
+    });
+    if(sp){
+      const ph=Math.PI-spinA,la=rad(52),s=Math.sin(ph);
+      const x=R*Math.cos(ph)*Math.cos(la),y=-R*Math.sin(la)+KK*R*Math.cos(la)*s,a=rad(TILT);
+      const X=x*Math.cos(a)-y*Math.sin(a),Y=x*Math.sin(a)+y*Math.cos(a);
+      pinG.setAttribute('transform','translate('+X.toFixed(1)+' '+Y.toFixed(1)+')');
+      pinG.setAttribute('opacity',s>0?1:.25);
+      const h=Math.floor((12+24*spinA/TAU)%24);
+      hud1.textContent='Godzina: '+String(h).padStart(2,'0')+':00';
+      hud2.textContent=X<0?'Tu jest dzień':'Tu jest noc';
+    }else{hud1.textContent='Oś Ziemi: pochylenie 23,5°';}
+  }
+}
+
+function tick(ts){
+  if(!last)last=ts;
+  const dt=Math.min(.1,(ts-last)/1000);last=ts;
+  if(playing){
+    if(STEPS[step].view==='spin')spinA=(spinA+SPINR*mult*dt)%TAU;
+    else day=(day+DAYR*mult*dt)%365;
+    render();
+  }
+  requestAnimationFrame(tick);
+}
+
+function go(n){
+  step=Math.max(0,Math.min(N-1,n));
+  playing=false;updatePlay();
+  if(step===0)day=30;else if(step===1)day=0;else if(step===4)day=182;
+  if(step===2)spinA=0;
+  const S=STEPS[step],last6=step===N-1;
+  $('#kicker').textContent='Krok '+(step+1)+' z '+N;
+  $('#h').textContent=S.t;
+  $('#body').innerHTML=S.body();
+  $('#say').textContent=S.say;
+  $('#sayBox').hidden=last6;
+  $('#stagewrap').hidden=last6;
+  $('#layout').classList.toggle('single',last6);
+  stage.setAttribute('aria-label',S.alt);
+  controls.hidden=!S.play;slideWrap.hidden=!S.slide;jumps.hidden=!S.jumps;
+  document.querySelectorAll('.dot').forEach((d,i)=>{if(i===step)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');});
+  $('#prev').disabled=step===0;
+  $('#next').textContent=last6?'Od początku':'Dalej →';
+  $('#where').textContent='Krok '+(step+1)+' z '+N;
+  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+  const h='#krok-'+(step+1);if(location.hash!==h)location.hash=h;
+  render();
+}
+
+/* ---------- zdarzenia ---------- */
+STEPS.forEach(function(s,i){
+  const li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.className='dot';b.textContent=i+1;b.setAttribute('aria-label','Krok '+(i+1)+': '+s.t);
+  b.addEventListener('click',()=>go(i));li.appendChild(b);$('#dots').appendChild(li);
+});
+$('#prev').addEventListener('click',()=>go(step-1));
+$('#next').addEventListener('click',()=>go(step===N-1?0:step+1));
+playBtn.addEventListener('click',function(){playing=!playing;last=0;updatePlay();});
+spd.addEventListener('change',()=>{mult=+spd.value;});
+dayIn.addEventListener('input',function(){day=+dayIn.value;playing=false;updatePlay();render();});
+jumps.addEventListener('click',function(e){const b=e.target.closest('button[data-d]');if(!b)return;day=+b.dataset.d;playing=false;updatePlay();render();});
+$('#body').addEventListener('click',function(e){
+  const b=e.target.closest('.opt');if(!b)return;
+  const qi=+b.dataset.q,oi=+b.dataset.i,Q=QUIZ[qi],fb=$('#fb'+qi);
+  b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));
+  if(oi===Q.a){b.classList.add('ok');fb.className='fb good';fb.textContent='Dobrze! '+Q.why;}
+  else{b.classList.add('no');fb.className='fb try';fb.textContent='Spróbuj jeszcze raz. Podpowiedź: '+Q.hint;}
+});
+const sp=$('#speak');
+if(!('speechSynthesis' in window))sp.hidden=true;
+sp.addEventListener('click',function(){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#say').textContent);u.lang='pl-PL';u.rate=.85;speechSynthesis.speak(u);}catch(e){}
+});
+window.addEventListener('hashchange',function(){const m=/^#krok-(\d)$/.exec(location.hash);if(m&&+m[1]-1!==step)go(+m[1]-1);});
+
+const m0=/^#krok-(\d)$/.exec(location.hash);
+go(m0?+m0[1]-1:0);
+requestAnimationFrame(tick);
+})();
+</script>
+
+</body></html>
